@@ -32,13 +32,6 @@ if (strip) {
   update();
 }
 
-const presentation = document.querySelector(".home-video");
-presentation?.addEventListener("toggle", () => {
-  if (presentation.open && !presentation.querySelector("iframe")) {
-    presentation.querySelector("template").after(presentation.querySelector("template").content.cloneNode(true));
-  }
-});
-
 const rootPath = document.querySelector(".mast .logo").href;
 const search = document.querySelector(".cci-search");
 const searchInput = search.querySelector("input");
