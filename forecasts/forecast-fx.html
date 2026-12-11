@@ -1,0 +1,453 @@
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Макроконсенсус — ЦЦИ</title>
+<style>
+
+/* Default styles provided by pandoc.
+
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+
+*/
+
+span.smallcaps{font-variant: small-caps;}
+
+div.columns{display: flex; gap: 1.5em;}
+
+div.column{flex: auto;}
+
+@media screen {
+
+div.columns{gap: min(4vw, 1.5em);}
+
+div.column{overflow-x: auto;}
+
+}
+
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list{list-style: none;}
+
+ul.task-list li input[type="checkbox"] {
+
+  width: 0.8em;
+
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+
+  vertical-align: middle;
+
+}
+
+</style>
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+
+<link href="../site_libs/bootstrap/bootstrap-d4864ebfcc029b13e006726c878d12b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+<link href="../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+<link href="../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="../site_libs/jquery-3.5.1/jquery.min.js"></script>
+
+<script src="../site_libs/proj4js-2.3.15/proj4.js"></script>
+
+<link href="../site_libs/highcharts-9.3.1/css/motion.css" rel="stylesheet">
+
+<script src="../site_libs/highcharts-9.3.1/highcharts.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/highcharts-3d.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/highcharts-more.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/stock.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/map.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/data.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/exporting.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/offline-exporting.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/drilldown.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/item-series.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/overlapping-datalabels.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/annotations.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/export-data.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/funnel.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/heatmap.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/treemap.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/sankey.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/dependency-wheel.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/organization.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/solid-gauge.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/streamgraph.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/sunburst.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/vector.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/wordcloud.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/xrange.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/tilemap.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/venn.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/gantt.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/timeline.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/parallel-coordinates.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/bullet.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/coloraxis.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/dumbbell.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/lollipop.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/series-label.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/plugins/motion.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/custom/reset.js"></script>
+
+<script src="../site_libs/highcharts-9.3.1/modules/boost.js"></script>
+
+<script src="../site_libs/highchart-binding-0.9.5/highchart.js"></script>
+
+<script src="../site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link rel="icon" href="../images/banner3.png">
+
+<link rel="stylesheet" href="../alternate/design.css">
+
+<link rel="stylesheet" href="../alternate/theme.css">
+</head>
+<body class="cci-body">
+<header class="mast"><div class="wrap mast-inner">
+    <a class="logo" href="../index.html" aria-label="ЦЦИ, главная">
+      <img src="../images/logo.png" width="3000" height="1149" alt="ЦЦИ">
+    </a><nav aria-label="Основное меню"><details class="mast-menu"><summary>Рынки</summary><ul><li><a class="" href="../pbc-index.html">Сырьевой индекс</a></li><li><a class="" href="../pbc-container-index.html">Контейнерный индекс</a></li><li><a class="" href="../markets/markets-gas.html">Газ</a></li><li><a class="" href="../markets/markets-coal.html">Уголь</a></li><li><a class="" href="../markets/markets-fertilizers.html">Удобрения</a></li><li><a class="" href="../markets/markets-chemicals.html">Химия</a></li><li><a class="" href="../markets/markets-aromatics.html">Ароматика</a></li><li><a class="" href="../markets/markets-wheat.html">Зерно</a></li><li><a class="" href="../markets/markets-oilseed.html">Подсолнечное масло</a></li><li><a class="" href="../markets/markets-soybeans.html">Соевый шрот</a></li><li><a class="" href="../markets/markets-railways.html">Сухопутная логистика. Контейнеры</a></li><li><a class="" href="../markets/markets-railways-van.html">Сухопутная логистика. Полувагоны</a></li><li><a class="" href="../markets/markets-railways-wheat-van.html">Сухопутная логистика. Зерновозы</a></li><li><a class="" href="../markets/freight-wheat.html">Морская логистика. Зерно</a></li><li><a class="" href="../markets/freight-coal.html">Морская логистика. Уголь</a></li><li><a class="" href="../markets/freight-fertilizers.html">Морская логистика. Удобрения</a></li><li><a class="" href="../markets/freight-containers.html">Морская логистика. Контейнеры</a></li><li><a class="" href="../markets/markets-sea-container-ports.html">Перевалка. Контейнеры</a></li><li><a class="" href="../markets/markets-sea-wheat-ports.html">Перевалка. Зерно</a></li><li><a class="" href="../markets/markets-sea-coal-ports.html">Перевалка. Уголь</a></li></ul></details><details class="mast-menu"><summary>Прогнозы</summary><ul><li><a class="" href="forecast-fx.html" aria-current="page">Макроконсенсус</a></li><li><a class="" href="forecast-gas.html">Газ</a></li><li><a class="" href="forecast-fertilizers.html">Удобрения</a></li><li><a class="" href="forecast-agro.html">АПК</a></li><li><a class="" href="forecast-real-estate.html">Коммерческая недвижимость</a></li></ul></details><a class="" href="../methodology.html">Методология</a><a class="" href="../events.html">События</a><a class="" href="../about.html">О нас</a><a class="" href="../contacts.html">Контакты</a></nav><a class="button white mast-subscribe" href="../demo-subscription.html">Подписка</a>
+    </div></header><main class="legacy-content"><div class="legacy-primary" id="quarto-document-content"><section id="макроконсенсус-цци" class="level1 my-custom-class">
+<h1 class="my-custom-class"><img src="../images/icon-consensus-macro.svg" class="img-fluid"> Макроконсенсус ЦЦИ</h1>
+<div class="grid">
+<div class="g-col-12 g-col-sm-12 g-col-xs-12 g-col-xl-10 g-col-md-6 g-col-lg-6">
+<p><strong>Макроконсенсус ЦЦИ</strong> – ежемесячный опрос профессиональных аналитиков по макроэкономике об их прогнозах относительно наиболее вероятного сценария развития экономики на горизонте 2-х лет в части ВВП, процентных ставок и курсов валют.</p>
+</div>
+<section id="результаты-опроса-ноябрь-2026-г." class="level2 g-col-12 g-col-sm-12 g-col-xs-12 g-col-xl-10 g-col-md-6 g-col-lg-6">
+<h2 data-anchor-id="результаты-опроса-ноябрь-2026-г.">Результаты опроса: ноябрь 2026 г.</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="table table-hover caption-top" style="margin-left: auto; margin-right: auto;">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Показатель</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Ед.</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Формат</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">2026.Q4</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">2027.Q1</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">2027.Q2</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">2027.Q3</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">2026</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">2027</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">2028</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Темп прироста реального ВВП</td>
+<td style="text-align: left;">% г/г</td>
+<td style="text-align: left;">За период</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Индекс потребительских цен</td>
+<td style="text-align: left;">% г/г</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ключевая ставка Банка России</td>
+<td style="text-align: left;">%</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Бескупонная доходность ОФЗ 10</td>
+<td style="text-align: left;">%</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Цена на нефть марки Brent</td>
+<td style="text-align: left;">долл./барр.</td>
+<td style="text-align: left;">В среднем за период</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Дисконт российской нефти к Brent</td>
+<td style="text-align: left;">долл./барр.</td>
+<td style="text-align: left;">В среднем за период</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">USD/RUB</td>
+<td style="text-align: left;">руб./долл.</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CNY/RUB</td>
+<td style="text-align: left;">руб./юань</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">12,56 (12,78)</td>
+<td style="text-align: left;">12,87 (12,91)</td>
+<td style="text-align: left;">13,06 (13,2)</td>
+<td style="text-align: left;">13,61 —</td>
+<td style="text-align: left;">12,56 (12,78)</td>
+<td style="text-align: left;">13,51 (13,57)</td>
+<td style="text-align: left;">14,18 (14,11)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EUR/RUB</td>
+<td style="text-align: left;">руб./евро</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">INR/RUB</td>
+<td style="text-align: left;">руб./руп.</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TRY/RUB</td>
+<td style="text-align: left;">руб./лир.</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cтавка ФРС (target federal funds rate)</td>
+<td style="text-align: left;">%</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ставка ЕЦБ (main refinancing rate)</td>
+<td style="text-align: left;">%</td>
+<td style="text-align: left;">На конец периода</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+<td style="text-align: left;">*</td>
+</tr>
+</tbody>
+</table>
+
+
+</div></div>
+</div>
+<p>*Актуальные даные и скрытые значения доступны по <a href="../subscribe.html">подписке</a></p>
+<p>**В скобках указаны значения предыдущего опроса</p>
+</section>
+<section id="основные-наблюдения" class="level2 g-col-sm-12 g-col-xs-12 g-col-xl-5 g-col-md-6 g-col-lg-6">
+<h2 data-anchor-id="основные-наблюдения">Основные наблюдения</h2>
+<p>В ноябре аналитики не стали существенно менять прогнозы по основным показателям. Снижение ключевой ставки в России продолжится, но будет более сдержанным, чем ожидалось ранее. К концу 2027 г. ключевая ставка составит 12,25%. Бескупонная доходность по ОФЗ-10 была пересмотрена в сторону повышения – до 14,74% к концу 2027 г. и до 12,55% к концу 2028 г.</p>
+<p>Снижение сырьевых цен в ноябре было ожидаемым и не отразилось на прогнозе аналитиков по ценам на нефть. Оценки были пересмотрены несущественно: средняя налоговая цена российской нефти составит 61,86 долл./барр. в 2027 г.</p>
+<p>Были незначительно пересмотрены прогнозы по курсу евро. Ожидается его ослабление: с 98 руб./евро до 95,2 руб./евро в первом квартале 2027 г. и со 100,1 руб./евро до 98,5 руб./евро во втором квартале 2027 г.</p>
+<p>На фоне роста проинфляционных рисков в мировой экономике аналитики повысили прогнозы по ставкам ФРС с 4,25% до 4,5% в первом и втором кварталах 2027 г.</p>
+</section>
+<div class="g-col-sm-12 g-col-xs-12 g-col-xl-5 g-col-md-6 g-col-lg-6">
+<section id="консенсус-прогноз-курса-юаня" class="level2" style="text-align: right">
+<h2 data-anchor-id="консенсус-прогноз-курса-юаня">Консенсус-прогноз курса юаня</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="highchart html-widget html-fill-item" id="htmlwidget-b1f766f9534b71810863" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-b1f766f9534b71810863">{"x":{"hc_opts":{"chart":{"reflow":true},"title":{"text":null},"yAxis":{"title":{"text":"руб. за юань"},"max":15,"min":11},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0},"treemap":{"layoutAlgorithm":"squarified"},"area":{"stacking":"normal"}},"xAxis":{"type":"datetime"},"series":[{"name":"25-75% перцентиль","data":[{"X1":"25-75% перцентиль","date":"2026-09-01","value":0,"x":1788220800000,"y":0},{"X1":"25-75% перцентиль","date":"2026-12-01","value":0.553565271008063,"x":1796083200000,"y":0.55},{"X1":"25-75% перцентиль","date":"2027-01-01","value":0.9072413816813842,"x":1798761600000,"y":0.91},{"X1":"25-75% перцентиль","date":"2027-03-01","value":0.5649479873360477,"x":1803859200000,"y":0.5600000000000001},{"X1":"25-75% перцентиль","date":"2027-06-01","value":0.7907734056987792,"x":1811808000000,"y":0.79},{"X1":"25-75% перцентиль","date":"2027-09-01","value":0.9199872981310122,"x":1819756800000,"y":0.92},{"X1":"25-75% перцентиль","date":"2028-01-01","value":0.7874874698442653,"x":1830297600000,"y":0.79}],"type":"area","color":"#d1e5ff"},{"name":":","data":[{"X1":":","date":"2026-09-01","value":12.5764,"x":1788220800000,"y":12.58},{"X1":":","date":"2026-12-01","value":12.19591836734694,"x":1796083200000,"y":12.2},{"X1":":","date":"2027-01-01","value":13.00813008130081,"x":1798761600000,"y":13.01},{"X1":":","date":"2027-03-01","value":12.6865671641791,"x":1803859200000,"y":12.69},{"X1":":","date":"2027-06-01","value":12.7910447761194,"x":1811808000000,"y":12.79},{"X1":":","date":"2027-09-01","value":13.02395209580838,"x":1819756800000,"y":13.02},{"X1":":","date":"2028-01-01","value":13.64705882352941,"x":1830297600000,"y":13.65}],"type":"area","color":"#ffffff"},{"name":"CNY/RUB","data":[{"index":"CNY/RUB","date":"2026-09-01","value":12.5764,"x":1788220800000,"y":12.58},{"index":"CNY/RUB","date":"2026-12-01","value":12.56352765321375,"x":1796083200000,"y":12.56},{"index":"CNY/RUB","date":"2027-01-01","value":13.50741573033708,"x":1798761600000,"y":13.51},{"index":"CNY/RUB","date":"2027-03-01","value":12.87425149700599,"x":1803859200000,"y":12.87},{"index":"CNY/RUB","date":"2027-06-01","value":13.06306306306306,"x":1811808000000,"y":13.06},{"index":"CNY/RUB","date":"2027-09-01","value":13.60916775786562,"x":1819756800000,"y":13.61},{"index":"CNY/RUB","date":"2028-01-01","value":14.18045112781955,"x":1830297600000,"y":14.18}],"type":"line","color":"#1A4AFC","dataLabels":true},{"name":"CNY/RUB, (пред.опрос)","data":[{"index":"CNY/RUB, (пред.опрос)","date":"2026-09-01","value":12.5764,"x":1788220800000,"y":12.58},{"index":"CNY/RUB, (пред.опрос)","date":"2026-12-01","value":12.78037385626121,"x":1796083200000,"y":12.78},{"index":"CNY/RUB, (пред.опрос)","date":"2027-01-01","value":13.57110894291624,"x":1798761600000,"y":13.57},{"index":"CNY/RUB, (пред.опрос)","date":"2027-03-01","value":12.91453258512758,"x":1803859200000,"y":12.91},{"index":"CNY/RUB, (пред.опрос)","date":"2027-06-01","value":13.20071950602884,"x":1811808000000,"y":13.2},{"index":"CNY/RUB, (пред.опрос)","date":"2027-09-01","value":null,"x":1819756800000,"y":null},{"index":"CNY/RUB, (пред.опрос)","date":"2028-01-01","value":14.11379679262083,"x":1830297600000,"y":14.11}],"type":"line","color":"#1A4AFC","dashStyle":"ShortDash"}]},"theme":{"chart":{"backgroundColor":"transparent"},"colors":["#7cb5ec","#434348","#90ed7d","#f7a35c","#8085e9","#f15c80","#e4d354","#2b908f","#f45b5b","#91e8e1"]},"conf_opts":{"global":{"Date":null,"VMLRadialGradientURL":"http =//code.highcharts.com/list(version)/gfx/vml-radial-gradient.png","canvasToolsURL":"http =//code.highcharts.com/list(version)/modules/canvas-tools.js","getTimezoneOffset":null,"timezoneOffset":0,"useUTC":true},"lang":{"contextButtonTitle":"Chart context menu","decimalPoint":".","downloadCSV":"Download CSV","downloadJPEG":"Download JPEG image","downloadPDF":"Download PDF document","downloadPNG":"Download PNG image","downloadSVG":"Download SVG vector image","downloadXLS":"Download XLS","drillUpText":"◁ Back to {series.name}","exitFullscreen":"Exit from full screen","exportData":{"annotationHeader":"Annotations","categoryDatetimeHeader":"DateTime","categoryHeader":"Category"},"hideData":"Hide data table","invalidDate":null,"loading":"Loading...","months":["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],"noData":"No data to display","numericSymbolMagnitude":1000,"numericSymbols":["k","M","G","T","P","E"],"printChart":"Print chart","resetZoom":"Reset zoom","resetZoomTitle":"Reset zoom level 1:1","shortMonths":["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],"shortWeekdays":["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],"thousandsSep":" ","viewData":"View data table","viewFullscreen":"View in full screen","weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}},"type":"chart","fonts":[],"debug":false},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+</div>
+<section id="список-участников" class="level2 g-col-12 g-col-sm-12 g-col-xs-12 g-col-xl-10 g-col-md-6 g-col-lg-6">
+<h2 data-anchor-id="список-участников">Список участников</h2>
+<p>В опросе приняли участие 15 профессиональных аналитиков</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:99%;">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 36%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"><!-- --></th>
+<th data-quarto-table-cell-role="th"><!-- --></th>
+<th data-quarto-table-cell-role="th"><!-- --></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="../images/PBC_bronze.svg" class="img-fluid" width="50"> Акиндинова Наталья (“Центр Развития” НИУ ВШЭ)</td>
+<td>Вотинов Антон, Овчинников Вячеслав (ЦМИ НИФИ Минфина России)</td>
+<td><img src="../images/PBC_silver.svg" class="img-fluid" width="50"> Полевой Дмитрий (Астра управление активами)</td>
+</tr>
+<tr class="even">
+<td>Бирюков Павел (Газпромбанк)</td>
+<td>Жирнов Григорий (независимый эксперт)</td>
+<td>Попов Денис (Промсвязьбанк)</td>
+</tr>
+<tr class="odd">
+<td>Вайсберг Валерий (ИК РЕГИОН)</td>
+<td>Клепач Андрей (ВЭБ.РФ)</td>
+<td><img src="../images/PBC_gold.svg" class="img-fluid" width="50"> Салихов Марсель (Институт энергетики и финансов)</td>
+</tr>
+<tr class="even">
+<td>Васильев Михаил (Совкомбанк)</td>
+<td>Команда ЦМИ (Сбер)</td>
+<td>Тарасенко Дарья (Газпромбанк)</td>
+</tr>
+<tr class="odd">
+<td>Виноградов Артем, Попов Юрий (Сбер КИБ)</td>
+<td>Куликов Дмитрий (АКРА)</td>
+<td>Фуфачев Антон (Уралсиб)</td>
+</tr>
+</tbody>
+</table>
+
+</div><p><em>Медалями отмечены участники консенсуса с наиболее точными прогнозами в 2025 г.</em></p>
+</section>
+<div class="g-col-12 g-col-sm-12 g-col-xs-12 g-col-xl-4 g-col-md-6 g-col-lg-6">
+<section id="методология" class="level2" style="text-align: left">
+<h2 data-anchor-id="методология">Методология</h2>
+<p><a href="../methodology/methodology-consensus-pbc.html">Методология консенсуса</a></p>
+<p><a href="../pdf/Macro%20Specifications%20PBC.pdf">Спецификация макроконсенсуса</a></p>
+</section>
+</div>
+</div>
+
+
+</section>
+
+
+</div></main><footer class="footer"><div class="wrap">
+    <section class="footer-group"><h3>Теги</h3><nav aria-label="Теги"><a class="" href="../methodology.html">Методология</a><a class="" href="../events.html">События</a><a class="" href="../demo-subscription.html">Подписка</a><a class="" href="../subscribe.html">Оформить подписку</a></nav></section>
+    <section class="footer-group"><h3>Информация</h3><nav aria-label="Информация"><a class="" href="../pdf/privacy.pdf">Политика в отношении обработки персональных данных</a><a class="" href="../about.html">О нас</a><a class="" href="../contacts.html">Контакты</a></nav></section>
+    <section class="footer-group"><h3>Присоединиться</h3><nav aria-label="Социальные сети"><a class="" href="https://vk.com/cci.friday">ВКонтакте</a><a class="" href="https://www.youtube.com/@CCI.Friday">YouTube</a><a class="" href="https://t.me/pbc_index">Telegram</a></nav></section>
+    <div><button class="footer-search" type="button">Поиск</button></div>
+    <div>© Центр ценовых индексов, 2026</div>
+    </div></footer>
+    <dialog class="cci-search" aria-labelledby="cci-search-title"><div class="cci-search-head">
+      <h2 id="cci-search-title">Поиск</h2><button class="footer-search" type="button" aria-label="Закрыть поиск">✕</button></div>
+      <input type="search" aria-label="Поиск по сайту" placeholder="Например, ставки морского фрахта">
+      <p class="fine" role="status"></p><ul></ul>
+    </dialog>
+    <script defer="" src="../alternate/search.js"></script>
+    <script defer="" src="../alternate/theme.js"></script>
+
+
+</body></html>

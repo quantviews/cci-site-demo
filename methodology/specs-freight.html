@@ -1,0 +1,692 @@
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Спецификация ставок фрахта — ЦЦИ</title>
+<style>
+
+/* Default styles provided by pandoc.
+
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+
+*/
+
+span.smallcaps{font-variant: small-caps;}
+
+div.columns{display: flex; gap: 1.5em;}
+
+div.column{flex: auto;}
+
+@media screen {
+
+div.columns{gap: min(4vw, 1.5em);}
+
+div.column{overflow-x: auto;}
+
+}
+
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list{list-style: none;}
+
+ul.task-list li input[type="checkbox"] {
+
+  width: 0.8em;
+
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+
+  vertical-align: middle;
+
+}
+
+</style>
+
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+
+<link href="../site_libs/bootstrap/bootstrap-d4864ebfcc029b13e006726c878d12b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+<style>
+
+
+
+      .quarto-title-block .quarto-title-banner {
+
+        background: none;
+
+      }
+
+</style>
+
+<link rel="icon" href="../images/banner3.png">
+
+<link rel="stylesheet" href="../alternate/design.css">
+
+<link rel="stylesheet" href="../alternate/theme.css">
+</head>
+<body class="cci-body">
+<header class="mast"><div class="wrap mast-inner">
+    <a class="logo" href="../index.html" aria-label="ЦЦИ, главная">
+      <img src="../images/logo.png" width="3000" height="1149" alt="ЦЦИ">
+    </a><nav aria-label="Основное меню"><details class="mast-menu"><summary>Рынки</summary><ul><li><a class="" href="../pbc-index.html">Сырьевой индекс</a></li><li><a class="" href="../pbc-container-index.html">Контейнерный индекс</a></li><li><a class="" href="../markets/markets-gas.html">Газ</a></li><li><a class="" href="../markets/markets-coal.html">Уголь</a></li><li><a class="" href="../markets/markets-fertilizers.html">Удобрения</a></li><li><a class="" href="../markets/markets-chemicals.html">Химия</a></li><li><a class="" href="../markets/markets-aromatics.html">Ароматика</a></li><li><a class="" href="../markets/markets-wheat.html">Зерно</a></li><li><a class="" href="../markets/markets-oilseed.html">Подсолнечное масло</a></li><li><a class="" href="../markets/markets-soybeans.html">Соевый шрот</a></li><li><a class="" href="../markets/markets-railways.html">Сухопутная логистика. Контейнеры</a></li><li><a class="" href="../markets/markets-railways-van.html">Сухопутная логистика. Полувагоны</a></li><li><a class="" href="../markets/markets-railways-wheat-van.html">Сухопутная логистика. Зерновозы</a></li><li><a class="" href="../markets/freight-wheat.html">Морская логистика. Зерно</a></li><li><a class="" href="../markets/freight-coal.html">Морская логистика. Уголь</a></li><li><a class="" href="../markets/freight-fertilizers.html">Морская логистика. Удобрения</a></li><li><a class="" href="../markets/freight-containers.html">Морская логистика. Контейнеры</a></li><li><a class="" href="../markets/markets-sea-container-ports.html">Перевалка. Контейнеры</a></li><li><a class="" href="../markets/markets-sea-wheat-ports.html">Перевалка. Зерно</a></li><li><a class="" href="../markets/markets-sea-coal-ports.html">Перевалка. Уголь</a></li></ul></details><details class="mast-menu"><summary>Прогнозы</summary><ul><li><a class="" href="../forecasts/forecast-fx.html">Макроконсенсус</a></li><li><a class="" href="../forecasts/forecast-gas.html">Газ</a></li><li><a class="" href="../forecasts/forecast-fertilizers.html">Удобрения</a></li><li><a class="" href="../forecasts/forecast-agro.html">АПК</a></li><li><a class="" href="../forecasts/forecast-real-estate.html">Коммерческая недвижимость</a></li></ul></details><a class="" href="../methodology.html">Методология</a><a class="" href="../events.html">События</a><a class="" href="../about.html">О нас</a><a class="" href="../contacts.html">Контакты</a></nav><a class="button white mast-subscribe" href="../demo-subscription.html">Подписка</a>
+    </div></header><main class="legacy-content has-toc"><div class="legacy-primary" id="quarto-document-content"><h1>Спецификация ставок фрахта</h1><p><img src="../images/icon-ship.svg" class="img-fluid"></p>
+<section id="ставки-фрахта-транспортировка-нефти" class="level3">
+<h3 class="anchored" data-anchor-id="ставки-фрахта-транспортировка-нефти">Ставки фрахта: транспортировка нефти</h3>
+<p>Параметры типовой сделки сформированы исходя из сложившейся практики перевозок нефти из российских портов. При оценке типовых ставок фрахта расчет производится только для перевозок из порта в порт, без учета перевалки нефти с танкера на танкер в море и других аналогичных операций.</p>
+<p>Параметры типовой сделки</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:98%;">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 44%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Основные параметры сделки</th>
+<th data-quarto-table-cell-role="th">Танкер класса Aframax</th>
+<th data-quarto-table-cell-role="th">Танкер класса Suezmax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тип сделки</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+</tr>
+<tr class="even">
+<td>Срок действия ставки</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+</tr>
+<tr class="odd">
+<td>Партия, т</td>
+<td>100 000</td>
+<td>135 000</td>
+</tr>
+<tr class="even">
+<td>Условия оплаты</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+</tr>
+<tr class="odd">
+<td>Вторая сторона сделки</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+</tr>
+</tbody>
+</table>
+
+</div><section id="типовые-направления-перевозок" class="level4">
+<h4 class="anchored" data-anchor-id="типовые-направления-перевозок">Типовые направления перевозок</h4>
+<p>Ставки фрахта при перевозках нефти оцениваются по следующим направлениям перевозок:</p>
+<ul>
+<li>Российские порты Северо-Запада (Усть-Луга/Приморск) - Западное побережье Индии</li>
+<li>Российские порты Северо-Запада (Усть-Луга/Приморск) – Восточное побережье Индии</li>
+<li>Российские порты Северо-Запада (Усть-Луга/Приморск) – Южное побережье Индии</li>
+<li>Российские порты Северо-Запада (Усть-Луга/Приморск) - Северный Китай</li>
+<li>Российские порты Северо-Запада (Усть-Луга/Приморск) – Турция</li>
+<li>Российские порты Северо-Запада (Усть-Луга/Приморск) – порт Алиага (Турция)</li>
+<li>Российские порты Северо-Запада (Усть-Луга/Приморск) – порт Тутунчифлик (Турция)</li>
+<li>Новороссийск - Западное побережье Индии</li>
+<li>Новороссийск - Восточное побережье Индии</li>
+<li>Новороссийск - Северный Китай</li>
+<li>Новороссийск - Турция</li>
+<li>Новороссийск – порт Алиага (Турция)</li>
+<li>Новороссийск – порт Тутунчифлик (Турция)</li>
+<li>Козьмино - Северный Китай</li>
+<li>Козьмино – Южный Китай</li>
+<li>Прочие направления перевозок грузов, которые отражают рыночные условия и расширяют базу ответов респондентов.</li>
+</ul>
+<p>Протяженность маршрута рассчитывается на основе данных о расстояниях между портами.</p>
+</section>
+<section id="валюта-и-единица-измерения" class="level4">
+<h4 class="anchored" data-anchor-id="валюта-и-единица-измерения">Валюта и единица измерения</h4>
+<ul>
+<li>Долл. США/тонн.</li>
+<li>Долл. США/баррель.</li>
+</ul>
+</section>
+<section id="периодичность-расчета-котировки" class="level4">
+<h4 class="anchored" data-anchor-id="периодичность-расчета-котировки">Периодичность расчета котировки</h4>
+<p>Еженедельно</p>
+</section>
+</section>
+<section id="ставки-фрахта-транспортировка-нефтепродуктов" class="level3">
+<h3 class="anchored" data-anchor-id="ставки-фрахта-транспортировка-нефтепродуктов">Ставки фрахта: транспортировка нефтепродуктов</h3>
+<p>Параметры типовой сделки сформированы исходя из сложившейся практики перевозок нефтепродуктов из российских портов. При оценке типовых ставок фрахта расчет производится только для перевозок из порта в порт, без учета перевалки нефтепродуктов с танкера на танкер в море и других аналогичных операций.</p>
+<p>Параметры типовой сделки</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:98%;">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 44%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Основные параметры сделки</th>
+<th data-quarto-table-cell-role="th">Светлые нефтепродукты (Clean Petroleum Products, CPP)</th>
+<th data-quarto-table-cell-role="th">Темные нефтепродукты (Dirty Petroleum Products, DPP)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тип танкера</td>
+<td>Танкер класса Handysize</td>
+<td>Танкер класса Handysize</td>
+</tr>
+<tr class="even">
+<td>Тип сделки</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+</tr>
+<tr class="odd">
+<td>Срок действия ставки</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+</tr>
+<tr class="even">
+<td>Партия, т</td>
+<td>30 000</td>
+<td><p>30 000;</p>
+<p>100 000</p></td>
+</tr>
+<tr class="odd">
+<td>Условия оплаты</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+</tr>
+<tr class="even">
+<td>Вторая сторона сделки</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+</tr>
+</tbody>
+</table>
+
+</div><p>Типовые направления перевозок Ставки фрахта при перевозках нефтепродуктов оцениваются по следующим направлениям перевозок:</p>
+<p>Светлые нефтепродукты:</p>
+<ul>
+<li>Порты Северо-Запада (Усть-Луга/Приморск) - Турция</li>
+<li>Порты Северо-Запада (Усть-Луга/Приморск) - Средиземное море</li>
+<li>Порты Северо-Запада (Усть-Луга/Приморск) - Западная Африка</li>
+<li>Порты Северо-Запада (Усть-Луга/Приморск) - Латинская Америка</li>
+<li>Порты Черного моря - Турция</li>
+<li>Порты Черного моря - Средиземное море</li>
+<li>Порты Черного моря - Западная Африка</li>
+<li>Порты Черного моря - Индия/Ближний Восток</li>
+</ul>
+<p>Темные нефтепродукты:</p>
+<ul>
+<li>Порты Северо-Запада (Усть-Луга/Приморск) - Средиземное море</li>
+<li>Порты Северо-Запада (Усть-Луга/Приморск) - Западная Африка</li>
+<li>Порты Северо-Запада (Усть-Луга/Приморск) - Индия/Ближний Восток</li>
+<li>Порты Черного моря - Турция</li>
+<li>Порты Черного моря - Средиземное море</li>
+<li>Порты Черного моря - Индия/Ближний Восток</li>
+<li>Прочие направления перевозок грузов, которые отражают рыночные условия и расширяют базу ответов респондентов.</li>
+</ul>
+<section id="валюта-и-единица-измерения-1" class="level4">
+<h4 class="anchored" data-anchor-id="валюта-и-единица-измерения-1">Валюта и единица измерения</h4>
+<p>Долл. /тонн.</p>
+</section>
+<section id="периодичность-расчета-котировки-1" class="level4">
+<h4 class="anchored" data-anchor-id="периодичность-расчета-котировки-1">Периодичность расчета котировки</h4>
+<p>Еженедельно.</p>
+</section>
+</section>
+<section id="ставки-фрахта-транспортировка-зерновых" class="level3">
+<h3 class="anchored" data-anchor-id="ставки-фрахта-транспортировка-зерновых">Ставки фрахта: транспортировка зерновых</h3>
+<p>Параметры типовой сделки сформированы исходя из сложившейся практики перевозок зерновых из российских портов. При оценке типовых ставок фрахта расчет производится только для перевозок из порта в порт, без учета перевалки зерновых с судна на судно в море и других аналогичных операций.</p>
+<p>Параметры типовой сделки</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:97%;">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Основные параметры сделки</th>
+<th data-quarto-table-cell-role="th">Балкер класса Coaster</th>
+<th data-quarto-table-cell-role="th">Балкер класса Handysize</th>
+<th data-quarto-table-cell-role="th">Балкер класса Supramax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тип сделки</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+</tr>
+<tr class="even">
+<td>Срок действия ставки</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+</tr>
+<tr class="odd">
+<td>Партия, т</td>
+<td>5 000</td>
+<td>32 000</td>
+<td>60 000</td>
+</tr>
+<tr class="even">
+<td>Условия оплаты</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+</tr>
+<tr class="odd">
+<td>Вторая сторона сделки</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+</tr>
+</tbody>
+</table>
+
+</div><section id="типовые-направления-перевозок-1" class="level4">
+<h4 class="anchored" data-anchor-id="типовые-направления-перевозок-1">Типовые направления перевозок</h4>
+<p>Ставки фрахта при перевозках зерна оцениваются по следующим направлениям перевозок:</p>
+<ul>
+<li>Новороссийск – Египет</li>
+<li>Новороссийск – Турция, регион Мраморное море (Мармара)</li>
+<li>Новороссийск – Мерсин, Турция</li>
+<li>Новороссийск – Алжир</li>
+<li>Азов – Египет</li>
+<li>Азов – Турция, регион Мраморное море (Мармара)</li>
+<li>Азов – Турция, регион Черное море</li>
+<li>Азов – Мерсин, Турция</li>
+<li>Азов – Измир, Турция</li>
+<li>Азов – Алжир</li>
+<li>Владивосток – Северный Китай</li>
+<li>Астрахань - Иран</li>
+<li>Прочие направления перевозок грузов, которые отражают рыночные условия и расширяют базу ответов респондентов.</li>
+</ul>
+</section>
+<section id="валюта-и-единица-измерения-2" class="level4">
+<h4 class="anchored" data-anchor-id="валюта-и-единица-измерения-2">Валюта и единица измерения</h4>
+<p>Долл. /тонн.</p>
+</section>
+<section id="периодичность-расчета-котировки-2" class="level4">
+<h4 class="anchored" data-anchor-id="периодичность-расчета-котировки-2">Периодичность расчета котировки</h4>
+<p>Еженедельно.</p>
+</section>
+</section>
+<section id="ставки-фрахта-транспортировка-угля" class="level3">
+<h3 class="anchored" data-anchor-id="ставки-фрахта-транспортировка-угля">Ставки фрахта: транспортировка угля</h3>
+<p>Параметры типовой сделки сформированы исходя из сложившейся практики перевозок угля из российских портов. При оценке типовых ставок фрахта расчет производится только для перевозок из порта в порт, без учета перевалки угля с судна на судно в море и других аналогичных операций.</p>
+<p>Параметры типовой сделки</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:97%;">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Основные параметры сделки</th>
+<th data-quarto-table-cell-role="th">Балкер класса Capesize</th>
+<th data-quarto-table-cell-role="th">Балкер класса Panamax</th>
+<th data-quarto-table-cell-role="th">Балкер класса Handysize</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тип сделки</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+</tr>
+<tr class="even">
+<td>Срок действия ставки</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+</tr>
+<tr class="odd">
+<td>Партия, т</td>
+<td>180 000</td>
+<td>80 000</td>
+<td>40 000</td>
+</tr>
+<tr class="even">
+<td>Условия оплаты</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+</tr>
+<tr class="odd">
+<td>Вторая сторона сделки</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+</tr>
+</tbody>
+</table>
+
+</div><section id="типовые-направления-перевозок-2" class="level4">
+<h4 class="anchored" data-anchor-id="типовые-направления-перевозок-2">Типовые направления перевозок</h4>
+<p>Ставки фрахта при перевозках угля оцениваются по следующим направлениям перевозок:</p>
+<ul>
+<li>Порты Усть-Луга/Приморск – Западная Индия, Восточная Индия, Северный Китай</li>
+<li>Порт Тамань - Западная Индия, Восточная Индия, Северный Китай</li>
+<li>Порт Восточный - Западная Индия, Восточная Индия, Северный Китай</li>
+<li>Прочие направления перевозок грузов, которые отражают рыночные условия и расширяют базу ответов респондентов.</li>
+</ul>
+</section>
+<section id="валюта-и-единица-измерения-3" class="level4">
+<h4 class="anchored" data-anchor-id="валюта-и-единица-измерения-3">Валюта и единица измерения</h4>
+<p>Долл. /тонн.</p>
+</section>
+<section id="периодичность-расчета-котировки-3" class="level4">
+<h4 class="anchored" data-anchor-id="периодичность-расчета-котировки-3">Периодичность расчета котировки</h4>
+<p>Еженедельно.</p>
+</section>
+</section>
+<section id="ставки-фрахта-транспортировка-минеральных-удобрений" class="level3">
+<h3 class="anchored" data-anchor-id="ставки-фрахта-транспортировка-минеральных-удобрений">Ставки фрахта: транспортировка минеральных удобрений</h3>
+<p>Параметры типовой сделки сформированы исходя из сложившейся практики перевозок минеральных удобрений из российских портов. При оценке типовых ставок фрахта расчет производится только для перевозок из порта в порт, без учета перевалки удобрений с судна на судно в море и других аналогичных операций.</p>
+<p>Параметры типовой сделки</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:98%;">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 44%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Основные параметры сделки</th>
+<th data-quarto-table-cell-role="th">Балкер класса Handysize</th>
+<th data-quarto-table-cell-role="th">Балкер класса Handymax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тип сделки</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+<td>Спотовые сделки (разовая перевозка)</td>
+</tr>
+<tr class="even">
+<td>Срок действия ставки</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+<td>3 недели с момента публикации ставки при условии заключения договора на перевозку на неделе, описываемой в отчете</td>
+</tr>
+<tr class="odd">
+<td>Партия, т</td>
+<td>30 000</td>
+<td>45 000</td>
+</tr>
+<tr class="even">
+<td>Тип упаковки</td>
+<td>Насыпью</td>
+<td>Насыпью</td>
+</tr>
+<tr class="odd">
+<td>Условия оплаты</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+</tr>
+<tr class="even">
+<td>Вторая сторона сделки</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+</tr>
+</tbody>
+</table>
+
+</div><section id="типовые-направления-перевозок-3" class="level4">
+<h4 class="anchored" data-anchor-id="типовые-направления-перевозок-3">Типовые направления перевозок</h4>
+<ul>
+<li><p>Порты Балтийского бассейна – Бразилия, Западная Индия, США</p></li>
+<li><p>Прочие направления перевозок грузов, которые отражают рыночные условия и расширяют базу ответов респондентов.</p></li>
+</ul>
+</section>
+<section id="валюта-и-единица-измерения-4" class="level4">
+<h4 class="anchored" data-anchor-id="валюта-и-единица-измерения-4">Валюта и единица измерения</h4>
+<p>Долл. /тонн.</p>
+</section>
+<section id="периодичность-расчета-котировки-4" class="level4">
+<h4 class="anchored" data-anchor-id="периодичность-расчета-котировки-4">Периодичность расчета котировки</h4>
+<p>Еженедельно.</p>
+</section>
+</section>
+<section id="ставки-фрахта-транспортировка-контейнеров" class="level3">
+<h3 class="anchored" data-anchor-id="ставки-фрахта-транспортировка-контейнеров">Ставки фрахта: транспортировка контейнеров</h3>
+<p>Параметры типовой сделки сформированы исходя из сложившейся практики перевозок контейнеров из российских портов. При оценке типовых ставок фрахта расчет производится только для перевозок из порта в порт, без учета перевалки контейнера с судна на судно в море и других аналогичных операций.</p>
+<p><strong>Ставка на перевозку</strong> – стоимость перевозки, установленная оператором морских перевозок, включающая в себя морской фрахт со всеми действующими на момент предоставления ставки надбавками, а также погрузку на борт судна при экспортном и выгрузку с борта судна при импортном направлении перевозки.</p>
+<p>Параметры типовой сделки</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:99%;">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 69%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Основные параметры сделки</th>
+<th data-quarto-table-cell-role="th">Условия</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тип контейнера</td>
+<td>Стандартный 20-футовый контейнер, 40-футовый контейнер с увеличенной высотой</td>
+</tr>
+<tr class="even">
+<td>Тип перевозимого груза</td>
+<td>Не опасный, не тяжелый</td>
+</tr>
+<tr class="odd">
+<td>Срок действия ставки</td>
+<td>До конца месяца публикации отчета, если иное не оговорено</td>
+</tr>
+<tr class="even">
+<td>Партия</td>
+<td>1 контейнер</td>
+</tr>
+<tr class="odd">
+<td>Скидки</td>
+<td>Не предусмотрены</td>
+</tr>
+<tr class="even">
+<td>Условия оплаты</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+</tr>
+<tr class="odd">
+<td>Вторая сторона сделки</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+</tr>
+</tbody>
+</table>
+
+</div><section id="типовые-направления-перевозок-4" class="level4">
+<h4 class="anchored" data-anchor-id="типовые-направления-перевозок-4">Типовые направления перевозок</h4>
+<p>Ставки на перевозку контейнеров морем оцениваются по следующим направлениям в экспортном и импортном направлении:</p>
+<ul>
+<li><p>Санкт-Петербург – Китай; Южная Корея; Вьетнам; Индия.</p></li>
+<li><p>Новороссийск – Китай; Южная Корея; Вьетнам; Индия; Турция.</p></li>
+<li><p>прочие направления перевозок грузов, которые отражают рыночные условия и расширяют базу ответов респондентов.</p></li>
+</ul>
+</section>
+<section id="валюта-и-единица-измерения-5" class="level4">
+<h4 class="anchored" data-anchor-id="валюта-и-единица-измерения-5">Валюта и единица измерения</h4>
+<p>Долл. США/контейнер, если иное не оговорено в отчете</p>
+</section>
+<section id="сроки-проведения-опроса" class="level4">
+<h4 class="anchored" data-anchor-id="сроки-проведения-опроса">Сроки проведения опроса</h4>
+<p>Ежемесячно, в 3-ю неделю отчетного месяца.</p>
+<p><strong>Ставка предоставления</strong> – стоимость предоставления порожнего контейнера собственником грузоотправителю под транспортировку груза, с учетом выдачи и сдачи контейнера в заранее согласованном месте.</p>
+<p>Параметры типовой сделки</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:99%;">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 69%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Основные параметры сделки</th>
+<th data-quarto-table-cell-role="th">Условия</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тип контейнера</td>
+<td>Стандартный 20-футовый контейнер, 40-футовый контейнер с увеличенной высотой</td>
+</tr>
+<tr class="even">
+<td>Срочность</td>
+<td>Перевозка в текущем месяце</td>
+</tr>
+<tr class="odd">
+<td>Период пользования</td>
+<td>До 60 суток с даты забора порожнего контейнера, если иное не указано отдельно</td>
+</tr>
+<tr class="even">
+<td>Партия</td>
+<td>1 контейнер</td>
+</tr>
+<tr class="odd">
+<td>Груз</td>
+<td>Не опасный, не тяжелый</td>
+</tr>
+<tr class="even">
+<td>Условия оплаты</td>
+<td>Типовые, без рассрочки, без привязки к другим контрактам</td>
+</tr>
+<tr class="odd">
+<td>Вторая сторона сделки</td>
+<td>Надежный контрагент, кредитоспособность которого не подвергается сомнению</td>
+</tr>
+</tbody>
+</table>
+
+</div></section>
+<section id="типовые-направления-перевозок-5" class="level4">
+<h4 class="anchored" data-anchor-id="типовые-направления-перевозок-5">Типовые направления перевозок</h4>
+<p>Ставки предоставления контейнеров оцениваются в следующих локациях:</p>
+<ul>
+<li><p>Москва (локация сдачи – Китай);</p></li>
+<li><p>Санкт-Петербург (локация сдачи – Китай);</p></li>
+<li><p>Китай (локация сдачи – Москва, Санкт-Петербург);</p></li>
+<li><p>прочие локации выдачи и сдачи контейнеров, которые отражают рыночные условия и расширяют базу ответов респондентов.</p></li>
+</ul>
+</section>
+<section id="валюта-и-единица-измерения-6" class="level4">
+<h4 class="anchored" data-anchor-id="валюта-и-единица-измерения-6">Валюта и единица измерения</h4>
+<p>Долл. США</p>
+</section>
+<section id="сроки-проведения-опроса-1" class="level4">
+<h4 class="anchored" data-anchor-id="сроки-проведения-опроса-1">Сроки проведения опроса</h4>
+<p>Ежемесячно, в 1-ю неделю отчетного месяца.</p>
+</section>
+<section id="используемые-термины-и-сокращения" class="level4">
+<h4 class="anchored" data-anchor-id="используемые-термины-и-сокращения">Используемые термины и сокращения:</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица">
+<table class="caption-top table" style="width:99%;">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 88%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Термин</th>
+<th data-quarto-table-cell-role="th">Расшифровка</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COC</td>
+<td>Carrier Owned Container. Контейнер является собственностью перевозчика; стоимость использования контейнера включается в стоимость перевозки.</td>
+</tr>
+<tr class="even">
+<td>SOC</td>
+<td>Shipper Owned Container. Контейнер не является собственностью перевозчика; стоимость использования контейнера включается в стоимость перевозки.</td>
+</tr>
+<tr class="odd">
+<td>FILO</td>
+<td>Free In – Liner Out. Условие перевозки, при котором выгрузка с борта судна включена в ставку и оплачивается вместе с фрахтом</td>
+</tr>
+<tr class="even">
+<td>LIFO</td>
+<td>Liner&nbsp; In – Free Out. Условие перевозки, при котором погрузка на борт судна включена в ставку и оплачивается вместе с фрахтом</td>
+</tr>
+<tr class="odd">
+<td>ДФЭ / TEU</td>
+<td>Условная единица учёта парка контейнеров и объёма контейнерных перевозок, за которую принят контейнер размерами 20 × 8 × 8,5 футов. Стандартный 20-футовый контейнер (20’DC, до 24 т груза) соответствует 1 ДФЭ. Стандартный 40-футовый контейнер (40’DV/HC, до 28 т груза) соответствует 2 ДФЭ</td>
+</tr>
+<tr class="even">
+<td>Сделка</td>
+<td>Информация о рыночной котировке, данные которой подтверждены со стороны покупателя и продавца</td>
+</tr>
+<tr class="odd">
+<td>Котировка / Ставка</td>
+<td>Ответ участника рынка о наблюдаемом уровне цен на рынке, который удовлетворяет оценке рыночного диапазона котировок</td>
+</tr>
+<tr class="even">
+<td>Рыночный диапазон котировок / ставок</td>
+<td>Все ответы участников рынка, кроме выбросов, не входящих в 97,5% доверительный интервал нормального распределения</td>
+</tr>
+<tr class="odd">
+<td>WCI</td>
+<td>World Container Index. Индекс аналитического агентства Drewry, оценивающий динамику цен на контейнерные перевозки</td>
+</tr>
+</tbody>
+</table>
+
+
+
+</div></section>
+</section>
+
+</div><nav id="TOC" role="doc-toc" class="legacy-toc">
+    <h2 id="toc-title">Содержание</h2>
+   
+  <ul>
+  <li><a href="#%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8-%D1%84%D1%80%D0%B0%D1%85%D1%82%D0%B0-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B5%D1%84%D1%82%D0%B8" id="toc-ставки-фрахта-транспортировка-нефти" class="nav-link active" data-scroll-target="#ставки-фрахта-транспортировка-нефти">Ставки фрахта: транспортировка нефти</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8-%D1%84%D1%80%D0%B0%D1%85%D1%82%D0%B0-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B5%D1%84%D1%82%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2" id="toc-ставки-фрахта-транспортировка-нефтепродуктов" class="nav-link" data-scroll-target="#ставки-фрахта-транспортировка-нефтепродуктов">Ставки фрахта: транспортировка нефтепродуктов</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8-%D1%84%D1%80%D0%B0%D1%85%D1%82%D0%B0-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B7%D0%B5%D1%80%D0%BD%D0%BE%D0%B2%D1%8B%D1%85" id="toc-ставки-фрахта-транспортировка-зерновых" class="nav-link" data-scroll-target="#ставки-фрахта-транспортировка-зерновых">Ставки фрахта: транспортировка зерновых</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8-%D1%84%D1%80%D0%B0%D1%85%D1%82%D0%B0-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D1%83%D0%B3%D0%BB%D1%8F" id="toc-ставки-фрахта-транспортировка-угля" class="nav-link" data-scroll-target="#ставки-фрахта-транспортировка-угля">Ставки фрахта: транспортировка угля</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8-%D1%84%D1%80%D0%B0%D1%85%D1%82%D0%B0-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BC%D0%B8%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D1%83%D0%B4%D0%BE%D0%B1%D1%80%D0%B5%D0%BD%D0%B8%D0%B9" id="toc-ставки-фрахта-транспортировка-минеральных-удобрений" class="nav-link" data-scroll-target="#ставки-фрахта-транспортировка-минеральных-удобрений">Ставки фрахта: транспортировка минеральных удобрений</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8-%D1%84%D1%80%D0%B0%D1%85%D1%82%D0%B0-%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%D0%BE%D0%B2" id="toc-ставки-фрахта-транспортировка-контейнеров" class="nav-link" data-scroll-target="#ставки-фрахта-транспортировка-контейнеров">Ставки фрахта: транспортировка контейнеров</a></li>
+  </ul>
+</nav></main><footer class="footer"><div class="wrap">
+    <section class="footer-group"><h3>Теги</h3><nav aria-label="Теги"><a class="" href="../methodology.html">Методология</a><a class="" href="../events.html">События</a><a class="" href="../demo-subscription.html">Подписка</a><a class="" href="../subscribe.html">Оформить подписку</a></nav></section>
+    <section class="footer-group"><h3>Информация</h3><nav aria-label="Информация"><a class="" href="../pdf/privacy.pdf">Политика в отношении обработки персональных данных</a><a class="" href="../about.html">О нас</a><a class="" href="../contacts.html">Контакты</a></nav></section>
+    <section class="footer-group"><h3>Присоединиться</h3><nav aria-label="Социальные сети"><a class="" href="https://vk.com/cci.friday">ВКонтакте</a><a class="" href="https://www.youtube.com/@CCI.Friday">YouTube</a><a class="" href="https://t.me/pbc_index">Telegram</a></nav></section>
+    <div><button class="footer-search" type="button">Поиск</button></div>
+    <div>© Центр ценовых индексов, 2026</div>
+    </div></footer>
+    <dialog class="cci-search" aria-labelledby="cci-search-title"><div class="cci-search-head">
+      <h2 id="cci-search-title">Поиск</h2><button class="footer-search" type="button" aria-label="Закрыть поиск">✕</button></div>
+      <input type="search" aria-label="Поиск по сайту" placeholder="Например, ставки морского фрахта">
+      <p class="fine" role="status"></p><ul></ul>
+    </dialog>
+    <script defer="" src="../alternate/search.js"></script>
+    <script defer="" src="../alternate/theme.js"></script>
+
+
+</body></html>
