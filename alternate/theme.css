@@ -1,5 +1,9 @@
 body.cci-body{margin:0!important;padding:0!important;min-width:0;font:16px/1.45 Cera,Arial,sans-serif;color:#131627;background:#fff}
 body.cci-body h1,body.cci-body h2,body.cci-body h3{color:inherit}
+body.cci-body main :is(h1,h2),
+body.cci-body .legacy-content .market-grid h3,
+body.cci-body .legacy-content .market-chart-card>:is(h2,h3,h4){color:var(--blue)}
+body.cci-body main :is(.card-blue,.white-body) :is(h1,h2){color:inherit}
 .cci-body .mast{position:relative;z-index:5}
 .cci-body .mast-inner{min-height:76px;gap:34px;padding-block:10px}
 .cci-body .mast nav{flex:1;gap:10px 23px;font-size:15px}
@@ -71,7 +75,7 @@ body.cci-body h1,body.cci-body h2,body.cci-body h3{color:inherit}
 .cci-body .legacy-content{padding-block:20px 10px!important;display:block;width:min(1240px,calc(100% - 88px));margin-inline:auto!important;min-height:0!important}
 .legacy-content.has-toc{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:25px;align-items:start}
 .legacy-content .legacy-primary{min-width:0}
-.legacy-content h1{font-size:clamp(35px,4vw,55px);margin:0 0 17px!important;color:#131627}
+.legacy-content h1{font-size:clamp(35px,4vw,55px);margin:0 0 17px!important}
 .legacy-content h1 img{vertical-align:baseline;max-height:.75em}
 .legacy-content h2,.legacy-content h3{margin-block:17px 8px;line-height:1.2}
 .legacy-content h2{font-size:clamp(25px,2.7vw,34px)}.legacy-content h3{font-size:21px}
@@ -84,8 +88,6 @@ body.cci-body h1,body.cci-body h2,body.cci-body h3{color:inherit}
 .legacy-content .market-grid>:last-child:nth-child(odd){grid-column:1/-1}
 .legacy-content .market-grid :is(img,iframe,embed,object){max-width:100%}
 .legacy-content .market-grid img{height:auto}
-.legacy-content .market-grid p:has(> em:only-child) + p > strong:only-child,
-.market-content .market-news .story h3{color:var(--blue)}
 .legacy-content .market-chart-card{margin:0 0 18px;padding-block:17px 14px}
 .legacy-content .market-chart-card>:is(h2,h3,h4){margin:0 0 12px;font-size:clamp(19px,2vw,24px);font-weight:700;line-height:1.2}
 .market-chart-metric{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
