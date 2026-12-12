@@ -84,6 +84,8 @@ body.cci-body h1,body.cci-body h2,body.cci-body h3{color:inherit}
 .legacy-content .market-grid>:last-child:nth-child(odd){grid-column:1/-1}
 .legacy-content .market-grid :is(img,iframe,embed,object){max-width:100%}
 .legacy-content .market-grid img{height:auto}
+.legacy-content .market-grid p:has(> em:only-child) + p > strong:only-child,
+.market-content .market-news .story h3{color:var(--blue)}
 .legacy-content .market-chart-card{margin:0 0 18px;padding-block:17px 14px}
 .legacy-content .market-chart-card>:is(h2,h3,h4){margin:0 0 12px;font-size:clamp(19px,2vw,24px);font-weight:700;line-height:1.2}
 .market-chart-metric{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
