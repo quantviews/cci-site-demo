@@ -85,12 +85,13 @@ body.cci-body h1,body.cci-body h2,body.cci-body h3{color:inherit}
 .legacy-content .market-grid :is(img,iframe,embed,object){max-width:100%}
 .legacy-content .market-grid img{height:auto}
 .legacy-content .market-chart-card{margin:0 0 18px;padding:17px 19px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
-.legacy-content .market-chart-card h3{margin:0 0 12px;font-size:clamp(19px,2vw,24px)}
+.legacy-content .market-chart-card>:is(h2,h3,h4){margin:0 0 12px;font-size:clamp(19px,2vw,24px);font-weight:700;line-height:1.2}
 .market-chart-metric{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
 .legacy-content .market-chart-metric p{margin:0}
 .market-chart-metric .figure{font-size:34px}
 .market-chart-metric .figure small{font-size:14px;white-space:nowrap}
 .legacy-content .market-chart-card .cell{margin-top:8px}
+.legacy-content .market-chart-card .market-chart-unit{margin:0}
 .market-chart-card .highchart{height:326px}
 .legacy-content table{max-width:100%;width:100%}
 .legacy-content .table-scroll{overflow:auto;max-width:100%;margin-bottom:13px}
