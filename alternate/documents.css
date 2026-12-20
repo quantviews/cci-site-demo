@@ -1,0 +1,181 @@
+/* Shared by Quarto documents and transcribed PDF editions only. */
+body.cci-body main:is(.legacy-content,.specification) {
+  --column: 840px;
+  --aside: 224px;
+  --gap: 36px;
+  --title: 34px;
+  --section: 25px;
+  --subsection: 20px;
+  width: min(calc(var(--column) + var(--gap) + var(--aside)), 100% - 88px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) var(--aside);
+  gap: 0 var(--gap);
+  align-items: start;
+  margin-inline: auto;
+  padding-block: 34px 32px !important;
+  color: #343a40;
+  text-align: left;
+  font: 17px/1.5 Cera, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+main.specification .spec-layout { display: contents; }
+main.specification > *, main.specification .spec-layout > article, main .legacy-primary {
+  grid-column: 1;
+  grid-row: auto;
+  min-width: 0;
+}
+main.specification > .breadcrumbs { padding: 0; margin: 0 0 10px; }
+main.specification > p.fine { margin: 0 0 10px; }
+main.specification > h1 + p.fine { margin: 6px 0 0; }
+main .legacy-primary :is(p,li), main .spec-layout article { text-align: left; }
+main.specification .spec-layout { font-size: inherit; line-height: inherit; }
+main .legacy-primary p, main .spec-layout article p { margin: 0 0 1em; max-width: none; }
+main .legacy-primary p:empty, main .legacy-primary :is(h3,h4):empty { display: none; }
+main :is(section[id],h2[id],h3[id]) { scroll-margin-block-start: 20px; }
+
+/* Use the level in the document outline. Older specifications start at h3. */
+body.cci-body main h1,
+body.cci-body main :is(.legacy-primary,.spec-layout article) :is(h2,h3,h4) {
+  font-family: Cera, Arial, sans-serif;
+  font-size: var(--subsection);
+  font-weight: 700;
+  letter-spacing: -.012em;
+  line-height: 1.24;
+  text-align: left;
+  text-wrap: balance;
+  color: #131627;
+  margin: 24px 0 9px;
+  border: 0;
+  padding: 0;
+}
+body.cci-body main :is(.legacy-primary,.spec-layout article) h2,
+body.cci-body main .legacy-primary > .level3 > h3 {
+  font-size: var(--section);
+  color: var(--blue);
+  margin: 28px 0 10px;
+}
+body.cci-body main:is(.legacy-content,.specification) h1 {
+  font-size: var(--title);
+  max-width: none;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  color: var(--blue);
+  margin: 0 !important;
+}
+main .legacy-primary { position: relative; }
+main .legacy-primary > h1:has(+ p > img:only-child) { padding-left: 64px; min-height: 48px; display: flex; align-items: center; }
+main .legacy-primary > h1 + p:has(> img:only-child) { position: absolute; top: 0; left: 0; margin: 0; }
+main .legacy-primary > h1 + p > img:only-child { width: 48px; height: 48px; object-fit: contain; }
+main .legacy-primary > h1 + p:has(> img:only-child) + p:not(:empty) { margin-top: 20px; }
+
+/* Keep the blue table headers and the existing stacked mobile tables. */
+main .table-scroll, main .spec-table, main .scrollable-table { min-width: 0; max-width: 100%; overflow: auto; margin: 8px 0 18px; }
+main .table-scroll table, main .scrollable-table table, main .spec-table table {
+  width: 100% !important;
+  margin: 0;
+  font: 15px/1.45 Cera, Arial, sans-serif;
+  text-align: left;
+  overflow-wrap: normal;
+}
+main .spec-table caption { color: #343a40; font: 400 17px/1.5 Cera, Arial, sans-serif; padding: 0 0 14px; }
+main :is(.legacy-primary,.spec-table) table :is(th,td) {
+  padding: 10px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+  hyphens: manual;
+  box-shadow: none;
+}
+main :is(.legacy-primary,.spec-table) table th {
+  background: #e8f0ff;
+  color: #14379f;
+  font-weight: 700;
+  vertical-align: bottom;
+}
+main .legacy-primary table td p:last-child { margin-bottom: 0; }
+main .legacy-primary :is(img,iframe) { max-width: 100%; }
+main .legacy-primary .math.display { display: block; max-width: 100%; overflow-x: auto; }
+main .spec-layout .equation { max-width: 100%; }
+
+/* A single outline for both types of page. */
+body.cci-body main :is(nav.legacy-toc, .spec-layout > nav) {
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  align-self: start;
+  display: block;
+  position: sticky;
+  top: 22px;
+  max-height: calc(100dvh - 44px);
+  overflow: auto;
+  padding: 4px 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.28;
+}
+body.cci-body main :is(.legacy-toc, .spec-layout > nav) :is(h2,strong,summary) {
+  display: block;
+  color: var(--blue);
+  font: 500 15px/1.3 Cera, Arial, sans-serif;
+  letter-spacing: normal;
+  border: none;
+  padding: 0;
+  margin: 0 0 6px;
+}
+body.cci-body main .legacy-toc :is(ul,li) { display: block; list-style: none; margin: 0; padding: 0; text-align: left; }
+body.cci-body main .legacy-toc ul ul { padding-left: 10px; }
+body.cci-body main :is(.legacy-toc, .spec-layout > nav) a {
+  display: block;
+  padding: 4px 6px 4px 11px;
+  margin: 0;
+  font-size: 15px;
+  border-left: 1px solid #dfe5ef;
+  color: #343a40;
+}
+body.cci-body main :is(.legacy-toc, .spec-layout > nav) a:is(:hover,[aria-current="location"]) {
+  color: var(--blue);
+  border-left-color: var(--blue);
+}
+@media (max-width: 1100px) {
+  body.cci-body main:is(.legacy-content,.specification) { --aside: 200px; --gap: 24px; width: calc(100% - 54px); }
+}
+@media (max-width: 960px) {
+  body.cci-body main:is(.legacy-content,.specification) {
+    grid-template-columns: minmax(0,1fr);
+    width: min(var(--column),100% - 44px);
+    padding-block: 18px 26px !important;
+  }
+  body.cci-body main :is(nav.legacy-toc, .spec-layout > nav) {
+    grid-row: 1;
+    grid-column: 1;
+    position: static;
+    max-height: none;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+  main nav details { margin: 0; }
+  body.cci-body main :is(.legacy-toc, .spec-layout > nav) summary {
+    display: list-item;
+    padding: 6px 0;
+    margin: 0;
+    cursor: pointer;
+  }
+}
+@media (max-width: 750px) {
+  body.cci-body main:is(.legacy-content,.specification) {
+    --title: 27px; --section: 22px; --subsection: 18px;
+    width: calc(100% - 36px);
+    font-size: 16px;
+  }
+  main .legacy-primary > h1:has(+ p > img:only-child) { padding-left: 42px; min-height: 36px; }
+  main .legacy-primary > h1 + p > img:only-child { width: 34px; height: 34px; }
+  main .legacy-primary table col { width: auto !important; }
+  main .legacy-primary table :is(th,td) { padding: 8px 6px; hyphens: auto; }
+  main .legacy-primary table th { hyphens: manual; }
+  main .spec-table table td { padding: 4px 8px; border-bottom: none; overflow-wrap: anywhere; }
+  main .spec-table table td:first-child { padding: 7px 8px; }
+  main .spec-table caption { font-size: 16px; }
+}
