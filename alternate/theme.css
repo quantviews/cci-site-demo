@@ -227,3 +227,19 @@ body.cci-body main .market-digest h3{margin:0 0 9px;font-size:clamp(20px,1.65vw,
  .spec-table td:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;color:var(--quiet);font-weight:bold}
  .equation{font-size:17px}
 }
+.spec-layout .steps{list-style:none;padding-inline-start:0}
+.specification h1{font-size:clamp(28px,3vw,44px);max-width:45ch}
+.spec-layout .equation{overflow:auto;max-width:100%;padding-block:19px}
+.equation math{width:max-content;margin:auto;font-family:"Cambria Math",math;font-size:21px}
+.spec-table tbody td{overflow-wrap:anywhere}
+.legacy-content .market-chart-card .index-base{display:inline-block;background:var(--paper);padding:3px 8px;border-radius:4px;font-variant-numeric:tabular-nums}
+@media(max-width:750px){.equation math{font-size:18px}}
+
+.spec-table td[rowspan]{background:#edf3ff}
+@media(max-width:750px){
+ .spec-table td[data-label="Товарная группа"]{margin-bottom:6px}
+ .spec-table td[data-label="Товары-представители"]{font-weight:bold}
+ .spec-layout .equation:has(mtable) math{font-size:clamp(12px,3.3vw,18px)}
+ .spec-layout .equation:has(msqrt) math{font-size:clamp(14px,4vw,18px)}
+ .spec-layout .equation{padding-inline:6px}
+}
