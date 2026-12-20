@@ -39,11 +39,17 @@ const searchList = search.querySelector("ul");
 const searchStatus = search.querySelector("[role=status]");
 const normalize = (value) => value.toLocaleLowerCase("ru").replaceAll("ё", "е");
 
-document.querySelector(".footer-search").addEventListener("click", () => {
+document.querySelector(".mast-search").addEventListener("click", () => {
   search.showModal();
   searchInput.focus();
 });
 search.querySelector("button").addEventListener("click", () => search.close());
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    search.close();
+  }
+});
 searchInput.addEventListener("input", () => {
   const words = normalize(searchInput.value).trim().split(/\s+/).filter(Boolean);
   searchList.replaceChildren();
@@ -55,7 +61,7 @@ searchInput.addEventListener("input", () => {
     const t = normalize(title);
     const haystack = normalize(title + " " + text);
     return {title, href, score: words.every((word) => haystack.includes(word))
-      ? 1 + words.filter((word) => t.includes(word)).length : 0};
+      ? 1 + (t.startsWith(words[0]) ? 0.5 : 0) + words.filter((word) => t.includes(word)).length : 0};
   }).filter((item) => item.score).sort((a, b) => b.score - a.score).slice(0, 15);
   searchStatus.textContent = matches.length ? "" : "По вашему запросу ничего не найдено.";
   for (const item of matches) {
